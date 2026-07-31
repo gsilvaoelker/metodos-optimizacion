@@ -3,38 +3,38 @@
 **INGT1030 — Universidad Mayor · Semestre 2026-2**
 Profesor: Gerardo Silva Oelker
 
-Este sitio reúne los ejemplos en Python del curso. Cada capítulo es un notebook
-que puedes **leer aquí mismo** o **abrir y ejecutar en Google Colab** con un
-clic, sin instalar nada en tu computador.
+Aquí están los ejemplos en Python del curso. Puedes **leerlos en este sitio** o
+**abrirlos y ejecutarlos en Google Colab** con un clic, sin instalar nada.
 
-Los notebooks no son demostraciones cerradas: cada uno tiene una celda de
-parámetros pensada para que la modifiques, vuelvas a ejecutar y veas qué cambia.
+No son demostraciones cerradas. Cada uno tiene una celda de parámetros hecha
+para que la cambies, vuelvas a ejecutar y veas qué se mueve. Los métodos
+numéricos se entienden así, no leyéndolos.
 
-## Contenido disponible
+Si es tu primera vez, parte por [Cómo usar este sitio](como_usar).
 
-### Unidad 1 — Fundamentos
+## Unidad 1 — Fundamentos
 
-| Semana | Capítulo | Tema |
+| Semana | Capítulo | Qué vas a hacer |
 |---|---|---|
-| 3 | [Series de Taylor](unidad1/01_series_taylor) | Aproximación polinomial de una función y error de truncamiento |
-| 4 | [Ecuaciones no lineales](unidad1/02_ecuaciones_no_lineales_tir) | Bisección, Newton-Raphson y secante. Aplicación: Tasa Interna de Retorno |
-| 7 | [Condiciones de optimalidad](unidad1/03_condiciones_optimalidad) | FONC, SONC y SOSC. Matrices definidas positivas y diagonal dominantes |
+| 3 | [Series de Taylor](unidad1/01_series_taylor) | Aproximar una función por polinomios y medir cuánto te puedes alejar antes de que la aproximación deje de servir |
+| 4 | [Ecuaciones no lineales](unidad1/02_ecuaciones_no_lineales_tir) | Resolver $f(x)=0$ con bisección, Newton-Raphson y secante, y ver por qué uno necesita 6 iteraciones y otro 30. Aplicación: la TIR de un proyecto |
+| 7 | [Condiciones de optimalidad](unidad1/03_condiciones_optimalidad) | Encontrar puntos candidatos a óptimo y decidir si son mínimo, máximo o punto de silla |
 
 Las unidades 2, 3 y 4 se irán publicando durante el semestre.
 
-## Cómo se conecta con el curso
+## Por qué esta unidad importa
 
-La Unidad 1 construye las tres herramientas que sostienen todo lo que viene
-después:
+La Unidad 1 no es un preámbulo: es la maquinaria con la que funciona todo lo
+que viene después.
 
-- **Taylor** entrega el modelo local que aproxima una función complicada por un
-  polinomio simple. Todos los métodos de descenso del curso minimizan, en cada
-  iteración, una aproximación de Taylor.
-- **Los métodos de raíces** resuelven $f(x) = 0$. Como la condición necesaria de
-  optimalidad es $\nabla f(x^*) = 0$, buscar un óptimo *es* resolver un sistema
-  de ecuaciones no lineales.
-- **Las condiciones de optimalidad** dicen cuándo detenerse y cómo saber si el
-  punto encontrado es un mínimo, un máximo o un punto de silla.
+**Taylor** te da el modelo local. Ningún método sabe cómo es la función
+completa; solo puede mirar el punto donde está parado y aproximarla por un
+polinomio. Todos los métodos de descenso del curso minimizan, en cada
+iteración, una aproximación de Taylor.
 
-Si tienes dudas sobre cómo usar los notebooks, parte por
-[Cómo usar este sitio](como_usar).
+**Los métodos de raíces** resuelven $f(x) = 0$. Como la condición de
+optimalidad es $\nabla f(x^*) = 0$, buscar un óptimo *es* resolver un sistema
+de ecuaciones no lineales. Cambia el nombre, no el problema.
+
+**Las condiciones de optimalidad** te dicen cuándo parar, y si el punto al que
+llegaste es realmente un mínimo o solo un lugar donde el gradiente se anuló.

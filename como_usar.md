@@ -1,36 +1,31 @@
 # Cómo usar este sitio
 
-## Leer o ejecutar
+## Dos formas de usarlo
 
-Tienes dos modos de trabajo, y ambos parten desde esta misma página.
+**Leer.** Navega los capítulos del menú de la izquierda. El texto, el código y
+todos los resultados ya están calculados. No tienes que hacer nada más.
 
-**Leer.** Navega por los capítulos del menú de la izquierda. Ves el texto, el
-código y todos los resultados y gráficos ya calculados. No necesitas hacer nada
-más.
+**Ejecutar.** Para cambiar los parámetros y ver qué pasa, abre el capítulo en
+Google Colab. Corre en el navegador: **no instalas nada**.
 
-**Ejecutar.** Para modificar los parámetros y experimentar, abre el notebook en
-Google Colab. Es un entorno de Python que corre en el navegador: **no tienes que
-instalar Python ni ninguna librería**.
+Ambas cosas sirven, pero solo la segunda te enseña algo que no estaba escrito.
 
-## Abrir un notebook en Google Colab
+## Abrir un capítulo en Colab
 
-Dos caminos, ambos válidos:
+Haz clic en la insignia
+![Colab](https://colab.research.google.com/assets/colab-badge.svg)
+del comienzo del capítulo, o en el ícono del cohete de la barra superior.
 
-- Haz clic en la insignia ![Colab](https://colab.research.google.com/assets/colab-badge.svg)
-  que aparece al comienzo de cada capítulo.
-- O usa el ícono del cohete <i class="fas fa-rocket"></i> en la barra superior
-  derecha y elige **Colab**.
+Necesitas una cuenta de Google (sirve la institucional). Colab abre **una copia
+solo tuya**: rompe lo que quieras, no afectas al sitio ni a tus compañeros.
 
-Necesitas una cuenta de Google (sirve la institucional). Colab abrirá una copia
-del notebook que es **solo tuya**: los cambios que hagas no afectan al sitio ni
-a los demás.
+## Los cinco pasos
 
-## Trabajar dentro de Colab
+1. **Ejecuta todo primero.** `Entorno de ejecución → Ejecutar todas`, o
+   `Ctrl+F9`. Deberías obtener exactamente los mismos números que ves aquí. Si
+   no, avísale al profesor.
 
-1. **Ejecuta todo primero.** Menú `Entorno de ejecución → Ejecutar todas`, o
-   `Ctrl+F9`. Deberías reproducir exactamente los mismos números que ves en el
-   sitio. Si no es así, avisa.
-2. **Busca la celda de parámetros.** Está siempre en la sección 2, marcada así:
+2. **Ubica la celda de parámetros**, en la sección 2:
 
    ```python
    # ---- PARÁMETROS DEL ESTUDIANTE -----------------------------------------
@@ -38,43 +33,48 @@ a los demás.
    # ------------------------------------------------------------------------
    ```
 
-3. **Cambia un valor a la vez** y vuelve a ejecutar todas las celdas. Cambiar
-   varios de golpe hace imposible saber cuál causó qué.
-4. **Responde las preguntas de la sección 6.** Están pensadas para que el cambio
-   de parámetro tenga una consecuencia observable y explicable.
+   Es la única que necesitas editar.
 
-Si rompes algo sin remedio: `Entorno de ejecución → Restablecer el entorno de
-ejecución` y vuelve a cargar la página. Recuperas el notebook original.
+3. **Cambia un solo valor** y vuelve a ejecutar todo. Si mueves varios a la vez
+   no vas a saber cuál causó qué. Es el error más común.
+
+4. **Predice antes de ejecutar.** Anota qué esperas que pase. Cuando el
+   resultado te contradice es cuando de verdad entiendes el método.
+
+5. **Responde las preguntas de la sección 6.** Cada una tiene una respuesta que
+   se ve en pantalla, no que se deduce en el aire.
 
 ## Estructura de cada capítulo
 
-Todos siguen el mismo orden, para que sepas dónde buscar:
+Todos siguen el mismo orden, así sabes dónde buscar:
 
-| Sección | Contenido |
+| Sección | Qué encuentras |
 |---|---|
-| Título y objetivo | Qué se resuelve y por qué importa en el curso |
-| 1. Explicación matemática | Las fórmulas, con el mínimo de teoría necesario |
-| 2. Parámetros modificables | **La única celda que necesitas editar** |
-| 3. Implementación del algoritmo | El código del método numérico |
+| Objetivo | Qué se resuelve y por qué importa en el curso |
+| 1. Explicación matemática | Las fórmulas, lo mínimo necesario |
+| 2. Parámetros modificables | **La celda que editas** |
+| 3. Implementación | El código del método numérico |
 | 4. Resultados numéricos | Tablas de valores y de convergencia |
-| 5. Gráficos | Visualización de lo que acaba de calcularse |
-| 6. Preguntas para experimentar | Qué cambiar y qué observar |
+| 5. Gráficos | Lo que acabas de calcular, dibujado |
+| 6. Preguntas | Qué cambiar y qué observar |
 
 ## El módulo `metodos_unidad1.py`
 
-Los algoritmos reutilizables (bisección, Newton-Raphson, secante, clasificación
-de matrices) están en un archivo aparte, `metodos_unidad1.py`, en vez de estar
-copiados en cada notebook. Los notebooks lo importan y muestran su código fuente
-en la sección 3, así que igual puedes leerlo completo.
+Los algoritmos que se repiten (bisección, Newton-Raphson, secante,
+clasificación de matrices) están en un archivo aparte en vez de copiados en cada
+capítulo. La sección 3 te muestra su código completo de todos modos.
 
 Esto te sirve para los talleres: puedes importar el módulo en tu propio notebook
-y usar los métodos sin copiar y pegar.
+y usar los métodos sin copiar y pegar. En Colab se descarga solo; no haces nada.
 
-En Colab, la primera celda de código descarga el módulo automáticamente. No
-tienes que hacer nada.
+## Si algo sale mal
 
-## Si prefieres trabajar en tu computador
+| Problema | Solución |
+|---|---|
+| Los números no calzan con el sitio | `Entorno de ejecución → Reiniciar y ejecutar todo` |
+| Rompiste el notebook sin remedio | `Entorno de ejecución → Restablecer el entorno` y recarga la página |
+| `NameError: name '...' is not defined` | Ejecutaste una celda sin las anteriores. Ejecuta todo desde arriba |
+| Colab se desconectó | Normal si lo dejaste inactivo. Vuelve a ejecutar todo |
 
-Es opcional: todo funciona en Colab. Pero si quieres el repositorio completo,
-las instrucciones están en el
-[README del repositorio](https://github.com/gsilvaoelker/metodos-optimizacion#readme).
+Tus cambios **no se guardan solos**. Para conservarlos:
+`Archivo → Guardar una copia en Drive`.
