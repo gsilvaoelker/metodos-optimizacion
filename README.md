@@ -120,6 +120,10 @@ construye y despliega el sitio en cada `push` a `main`.
 
 ### Configuración inicial (una sola vez)
 
+> **En este repositorio ya está hecha.** Los pasos siguientes quedan
+> documentados por si hay que reconstruirlo desde cero o replicarlo en otro
+> curso. Para el uso diario basta la sección *Publicaciones posteriores*.
+
 1. Crea el repositorio `metodos-optimizacion` en GitHub, **público** (GitHub
    Pages requiere repositorio público en las cuentas gratuitas).
 
