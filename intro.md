@@ -20,21 +20,58 @@ Si es tu primera vez, parte por [Cómo usar este sitio](como_usar).
 | 4 | [Ecuaciones no lineales](unidad1/02_ecuaciones_no_lineales_tir) | Resolver $f(x)=0$ con bisección, Newton-Raphson y secante, y ver por qué uno necesita 6 iteraciones y otro 30. Aplicación: la TIR de un proyecto |
 | 7 | [Condiciones de optimalidad](unidad1/03_condiciones_optimalidad) | Encontrar puntos candidatos a óptimo y decidir si son mínimo, máximo o punto de silla |
 
-Las unidades 2, 3 y 4 se irán publicando durante el semestre.
+## Unidad 2 — Métodos de gradiente y restricciones
 
-## Por qué esta unidad importa
+| Semana | Capítulo | Qué vas a hacer |
+|---|---|---|
+| 8 | [Convexidad](unidad2/01_convexidad) | Verificar por qué la convexidad convierte un mínimo local en global |
+| 8–9 | [Descenso de gradiente con Armijo](unidad2/02_descenso_gradiente_armijo) | Programar el método de descenso más simple y descubrir dónde fracasa |
+| 9 | [Gradiente conjugado](unidad2/03_gradiente_conjugado) | Arreglar ese fracaso con dos líneas de código y ganar un factor de 30 |
+| 9 | [Localización de instalaciones](unidad2/04_aplicacion_localizacion_instalaciones) | Decidir dónde instalar un centro de distribución para seis tiendas |
+| 11 | [Multiplicadores de Lagrange](unidad2/05_multiplicadores_lagrange) | Optimizar cuando el punto está obligado a estar sobre una curva |
+| 11 | [Condiciones KKT](unidad2/06_condiciones_kkt) | Usar las KKT como test para descartar candidatos que no pueden ser óptimos |
+| 11 | [Método de penalidad](unidad2/07_metodo_penalidad) | Convertir un problema con restricciones en una secuencia sin restricciones |
+| 11 | [Método de punto interior](unidad2/08_metodo_punto_interior) | Lo mismo, pero sin salirte nunca de la región factible |
+| — | [Entrenar un modelo de lenguaje](unidad2/09_aplicacion_modelo_lenguaje) 🔹 | Entrenar un LLM diminuto con el mismo Armijo de la semana 8 |
 
-La Unidad 1 no es un preámbulo: es la maquinaria con la que funciona todo lo
-que viene después.
+## Unidad 3 — Métodos de segundo orden
 
-**Taylor** te da el modelo local. Ningún método sabe cómo es la función
-completa; solo puede mirar el punto donde está parado y aproximarla por un
-polinomio. Todos los métodos de descenso del curso minimizan, en cada
-iteración, una aproximación de Taylor.
+| Semana | Capítulo | Qué vas a hacer |
+|---|---|---|
+| 13 | [Newton multivariado](unidad3/01_newton_multivariado) | Usar la curvatura para resolver en 21 iteraciones lo que al gradiente le costaba 20000 |
+| 13 | [BFGS](unidad3/02_bfgs) | Conseguir casi la velocidad de Newton sin calcular el Hessiano |
+| 13 | [Minimización de costos](unidad3/03_aplicacion_minimizacion_costos) | Diseñar una línea de transmisión de 100 MW al mínimo costo |
+| — | [Volatilidad implícita](unidad3/04_aplicacion_volatilidad_implicita) 🔹 | Deducir con Black-Scholes qué riesgo está cobrando el mercado |
 
-**Los métodos de raíces** resuelven $f(x) = 0$. Como la condición de
-optimalidad es $\nabla f(x^*) = 0$, buscar un óptimo *es* resolver un sistema
-de ecuaciones no lineales. Cambia el nombre, no el problema.
+## Unidad 4 — Optimización lineal
 
-**Las condiciones de optimalidad** te dicen cuándo parar, y si el punto al que
-llegaste es realmente un mínimo o solo un lugar donde el gradiente se anuló.
+| Semana | Capítulo | Qué vas a hacer |
+|---|---|---|
+| 14 | [Método Simplex](unidad4/01_metodo_simplex) | Resolver un problema de mezcla de producción de forma exacta y finita |
+
+🔹 **Material complementario**: no entra en las evaluaciones. Está aquí porque
+conecta el curso con problemas que vas a encontrar fuera de él.
+
+## Cómo se encadena todo
+
+El curso tiene una sola línea argumental, y conviene tenerla a la vista.
+
+**La Unidad 1 arma las herramientas.** Taylor entrega el modelo local que
+aproxima una función complicada por un polinomio simple; todos los métodos de
+descenso del curso minimizan, en cada iteración, una aproximación de Taylor. Los
+métodos de raíces resuelven $f(x)=0$, que es lo mismo que buscar un óptimo,
+porque la condición de optimalidad es $\nabla f(x^*) = 0$. Y las condiciones de
+optimalidad dicen cuándo parar y si el punto encontrado sirve.
+
+**La Unidad 2 construye el motor y choca con su límite.** El descenso de
+gradiente funciona, pero en un valle mal condicionado se arrastra. El gradiente
+conjugado lo mejora usando memoria de la dirección anterior. Después aparecen las
+restricciones, y con ellas Lagrange, KKT, penalidad y barrera.
+
+**La Unidad 3 resuelve el límite usando la segunda derivada.** Newton convierte
+20000 iteraciones en 21, al precio de calcular e invertir el Hessiano. BFGS
+consigue casi lo mismo estimándolo solo con gradientes, y por eso es el método
+por defecto de casi todos los solvers que vas a usar en tu vida profesional.
+
+**La Unidad 4 cambia las reglas.** Cuando todo es lineal, la solución es exacta,
+se alcanza en pasos finitos y siempre está en un vértice. Nada de tolerancias.

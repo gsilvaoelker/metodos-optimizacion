@@ -1,8 +1,8 @@
 # Tabla de contenidos del sitio
 # Referencia: https://jupyterbook.org/customize/toc.html
 #
-# Para agregar una unidad nueva: crear la carpeta unidadN/ y añadir aquí un
-# bloque "part" con sus notebooks.
+# Para agregar un capítulo: crear el .ipynb en su carpeta de unidad y añadir
+# la línea aquí, SIN la extensión .ipynb.
 
 format: jb-book
 root: intro
@@ -17,3 +17,26 @@ parts:
       - file: unidad1/01_series_taylor
       - file: unidad1/02_ecuaciones_no_lineales_tir
       - file: unidad1/03_condiciones_optimalidad
+
+  - caption: Unidad 2 — Métodos de gradiente y restricciones
+    chapters:
+      - file: unidad2/01_convexidad
+      - file: unidad2/02_descenso_gradiente_armijo
+      - file: unidad2/03_gradiente_conjugado
+      - file: unidad2/04_aplicacion_localizacion_instalaciones
+      - file: unidad2/05_multiplicadores_lagrange
+      - file: unidad2/06_condiciones_kkt
+      - file: unidad2/07_metodo_penalidad
+      - file: unidad2/08_metodo_punto_interior
+      - file: unidad2/09_aplicacion_modelo_lenguaje
+
+  - caption: Unidad 3 — Métodos de segundo orden
+    chapters:
+      - file: unidad3/01_newton_multivariado
+      - file: unidad3/02_bfgs
+      - file: unidad3/03_aplicacion_minimizacion_costos
+      - file: unidad3/04_aplicacion_volatilidad_implicita
+
+  - caption: Unidad 4 — Optimización lineal
+    chapters:
+      - file: unidad4/01_metodo_simplex

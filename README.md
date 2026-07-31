@@ -15,16 +15,47 @@ modificar desde el navegador.
 Haz clic en el botón para abrirlo en Google Colab (necesitas tu cuenta Google,
 sirve la institucional):
 
+**Unidad 1 — Fundamentos**
+
 | Semana | Tema | Abrir |
 |---|---|---|
 | 3 | Series de Taylor | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/01_series_taylor.ipynb) |
 | 4 | Ecuaciones no lineales: bisección, Newton-Raphson y secante | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/02_ecuaciones_no_lineales_tir.ipynb) |
-| 7 | Condiciones de optimalidad | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/03_condiciones_optimalidad.ipynb) |
+| 7 | Condiciones de optimalidad (FONC/SONC/SOSC) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/03_condiciones_optimalidad.ipynb) |
+
+**Unidad 2 — Métodos de gradiente y restricciones**
+
+| Semana | Tema | Abrir |
+|---|---|---|
+| 8 | Convexidad | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/01_convexidad.ipynb) |
+| 8–9 | Descenso de gradiente con Armijo | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/02_descenso_gradiente_armijo.ipynb) |
+| 9 | Gradiente conjugado (Fletcher-Reeves) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/03_gradiente_conjugado.ipynb) |
+| 9 | Aplicación: localización de instalaciones | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/04_aplicacion_localizacion_instalaciones.ipynb) |
+| 11 | Multiplicadores de Lagrange | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/05_multiplicadores_lagrange.ipynb) |
+| 11 | Condiciones KKT | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/06_condiciones_kkt.ipynb) |
+| 11 | Método de penalidad cuadrática | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/07_metodo_penalidad.ipynb) |
+| 11 | Método de punto interior | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/08_metodo_punto_interior.ipynb) |
+| — | Aplicación: entrenar un modelo de lenguaje 🔹 | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/09_aplicacion_modelo_lenguaje.ipynb) |
+
+**Unidad 3 — Métodos de segundo orden**
+
+| Semana | Tema | Abrir |
+|---|---|---|
+| 13 | Newton multivariado | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/01_newton_multivariado.ipynb) |
+| 13 | Cuasi-Newton BFGS | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/02_bfgs.ipynb) |
+| 13 | Aplicación: minimización de costos | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/03_aplicacion_minimizacion_costos.ipynb) |
+| — | Aplicación: volatilidad implícita 🔹 | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/04_aplicacion_volatilidad_implicita.ipynb) |
+
+**Unidad 4 — Optimización lineal**
+
+| Semana | Tema | Abrir |
+|---|---|---|
+| 14 | Programación lineal y método Simplex | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad4/01_metodo_simplex.ipynb) |
 
 Al abrirlo, Colab crea **una copia solo tuya**. Puedes romper lo que quieras:
 no afectas a nadie y siempre puedes volver a empezar.
 
-Las unidades 2, 3 y 4 se irán publicando durante el semestre.
+🔹 **Material complementario**: no entra en las evaluaciones.
 
 ## Cómo trabajar un notebook
 
@@ -67,10 +98,18 @@ Todos siguen el mismo orden, así sabes dónde buscar:
 | 5. Gráficos | Lo que acabas de calcular, dibujado |
 | 6. Preguntas | Qué cambiar y qué observar |
 
-Los algoritmos (bisección, Newton-Raphson, secante, clasificación de matrices)
-están en `unidad1/metodos_unidad1.py` en vez de copiados en cada notebook. La
-sección 3 te muestra el código completo igual. **Para los talleres puedes
-importar ese módulo y usar los métodos sin copiar y pegar.**
+Los algoritmos están en un módulo por unidad, en vez de copiados en cada
+notebook. La sección 3 te muestra el código completo igual.
+
+| Módulo | Qué contiene |
+|---|---|
+| `unidad1/metodos_unidad1.py` | Bisección, Newton-Raphson, secante, clasificación de matrices |
+| `unidad2/metodos_unidad2.py` | Armijo, descenso de gradiente, gradiente conjugado, Newton para penalidad y barrera |
+| `unidad3/metodos_unidad3.py` | Newton multivariado, BFGS, Newton puro |
+| `unidad4/metodos_unidad4.py` | Simplex tabular |
+
+**Para los talleres puedes importar el módulo que necesites y usar los métodos
+sin copiar y pegar.** En Colab se descargan solos.
 
 ## Si algo sale mal
 
@@ -145,12 +184,15 @@ _toc.yml                               Tabla de contenidos
 requirements.txt                       Dependencias para construir el sitio
 intro.md                               Página de inicio
 como_usar.md                           Instrucciones para estudiantes
-unidad1/
-  metodos_unidad1.py                   Algoritmos reutilizables
-  01_series_taylor.ipynb
-  02_ecuaciones_no_lineales_tir.ipynb
-  03_condiciones_optimalidad.ipynb
+unidad1/  metodos_unidad1.py  + 3 notebooks
+unidad2/  metodos_unidad2.py  + 9 notebooks
+unidad3/  metodos_unidad3.py  + 4 notebooks
+unidad4/  metodos_unidad4.py  + 1 notebook
 ```
+
+Los módulos de la Unidad 3 importan de `metodos_unidad2` (Armijo y Rosenbrock),
+para no repetir código. La celda de preparación de cada notebook resuelve eso
+automáticamente, tanto al construir el sitio como en Colab.
 
 ### Problemas frecuentes
 
