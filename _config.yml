@@ -1,0 +1,61 @@
+# Configuración de Jupyter Book
+# Referencia: https://jupyterbook.org/customize/config.html
+
+title: Métodos de Optimización
+author: Gerardo Silva Oelker — Universidad Mayor
+copyright: "2026"
+logo: ""
+
+# Solo se incluyen los archivos listados en _toc.yml.
+only_build_toc_files: true
+
+# -------------------------------------------------------------------------
+# Ejecución de notebooks
+# -------------------------------------------------------------------------
+# force: se re-ejecutan siempre, así el sitio publicado nunca muestra
+# resultados obsoletos y la construcción falla si algún notebook se rompe.
+# run_in_temp: false hace que cada notebook se ejecute en su propia carpeta,
+# de modo que "import metodos_unidad1" funciona sin descargar nada.
+execute:
+  execute_notebooks: force
+  run_in_temp: false
+  allow_errors: false
+  timeout: 180
+
+# -------------------------------------------------------------------------
+# LaTeX y matemáticas
+# -------------------------------------------------------------------------
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
+    - colon_fence
+    - deflist
+
+# -------------------------------------------------------------------------
+# Repositorio y botones de lanzamiento
+# -------------------------------------------------------------------------
+repository:
+  url: https://github.com/gsilvaoelker/metodos-optimizacion
+  branch: main
+
+html:
+  use_issues_button: false
+  use_repository_button: true
+  use_edit_page_button: false
+  home_page_in_navbar: false
+  extra_footer: |
+    <p>INGT1030 — Métodos de Optimización · Universidad Mayor · Semestre 2026-2</p>
+
+# Agrega el botón "Abrir en Colab" en la barra superior de cada notebook.
+# Cada notebook incluye además su propia insignia de Colab en la primera celda,
+# para que también funcione al compartir el .ipynb suelto.
+launch_buttons:
+  colab_url: "https://colab.research.google.com"
+  notebook_interface: classic
+  thebe: false
+
+sphinx:
+  config:
+    html_show_copyright: false
+    language: es

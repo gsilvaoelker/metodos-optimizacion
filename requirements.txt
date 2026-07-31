@@ -1,0 +1,12 @@
+# Dependencias para CONSTRUIR el sitio.
+# Los estudiantes no necesitan instalar nada: en Google Colab todas estas
+# librerías científicas vienen preinstaladas.
+#
+# jupyter-book debe ser 1.x: la versión 2.x es una reescritura sobre MyST y ya
+# no usa el formato _config.yml / _toc.yml de este repositorio.
+jupyter-book>=1.0.4,<2
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pandas>=2.1
+sympy>=1.12

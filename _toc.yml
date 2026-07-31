@@ -1,0 +1,19 @@
+# Tabla de contenidos del sitio
+# Referencia: https://jupyterbook.org/customize/toc.html
+#
+# Para agregar una unidad nueva: crear la carpeta unidadN/ y añadir aquí un
+# bloque "part" con sus notebooks.
+
+format: jb-book
+root: intro
+
+parts:
+  - caption: Antes de empezar
+    chapters:
+      - file: como_usar
+
+  - caption: Unidad 1 — Fundamentos
+    chapters:
+      - file: unidad1/01_series_taylor
+      - file: unidad1/02_ecuaciones_no_lineales_tir
+      - file: unidad1/03_condiciones_optimalidad
