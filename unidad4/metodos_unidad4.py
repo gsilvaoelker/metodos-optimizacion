@@ -8,7 +8,7 @@ Optimización lineal: método Simplex en forma tabular.
 import numpy as np
 
 
-def simplex_tabular(c, A, b, verboso=True):
+def simplex_tabular(c, A, b, verboso=True, max_iter=1000, tol=1e-10):
     """Resuelve   maximizar c'x   sujeto a  Ax <= b,  x >= 0
     con el método Simplex en forma tabular (tableau).
 
@@ -22,7 +22,18 @@ def simplex_tabular(c, A, b, verboso=True):
     Devuelve (x_optimo, z_optimo, n_iteraciones, pivoteos), donde pivoteos
     registra qué variable entra y cuál sale en cada iteración.
     """
+    c = np.asarray(c, dtype=float)
+    A = np.asarray(A, dtype=float)
+    b = np.asarray(b, dtype=float)
+    if A.ndim != 2 or c.ndim != 1 or b.ndim != 1:
+        raise ValueError("c y b deben ser vectores, y A debe ser una matriz")
     m, n = A.shape
+    if c.size != n or b.size != m:
+        raise ValueError("las dimensiones de c, A y b no son compatibles")
+    if np.any(b < -tol):
+        raise ValueError("simplex_tabular requiere b >= 0; use fase I en otro caso")
+    if max_iter < 1 or tol <= 0:
+        raise ValueError("max_iter debe ser al menos 1 y tol debe ser positiva")
 
     # Tabla inicial: [A | I | b] con la fila de la función objetivo (-c) abajo.
     # Las primeras n columnas son las variables de decisión; las m siguientes
@@ -38,18 +49,25 @@ def simplex_tabular(c, A, b, verboso=True):
 
     iteracion = 0
     pivoteos = []
-    while np.any(tabla[-1, :-1] < -1e-10):
+    while np.any(tabla[-1, :-1] < -tol):
+        if iteracion >= max_iter:
+            raise RuntimeError("Simplex no terminó dentro de max_iter")
         iteracion += 1
 
-        # Variable que ENTRA: la del costo reducido más negativo
-        col_pivote = np.argmin(tabla[-1, :-1])
+        # Regla de Bland: el menor índice elegible entra, para evitar ciclos.
+        col_pivote = int(np.flatnonzero(tabla[-1, :-1] < -tol)[0])
 
         # Prueba de la razón mínima: variable que SALE
         razones = np.full(m, np.inf)
         for i in range(m):
-            if tabla[i, col_pivote] > 1e-10:
+            if tabla[i, col_pivote] > tol:
                 razones[i] = tabla[i, -1] / tabla[i, col_pivote]
-        fila_pivote = np.argmin(razones)
+        if np.all(np.isinf(razones)):
+            raise ValueError("el problema lineal es no acotado")
+
+        razon_minima = np.min(razones)
+        candidatas = np.flatnonzero(np.isclose(razones, razon_minima, atol=tol, rtol=0))
+        fila_pivote = int(min(candidatas, key=lambda i: base[i]))
 
         pivoteos.append(
             {
@@ -70,6 +88,10 @@ def simplex_tabular(c, A, b, verboso=True):
                 tabla[i] -= tabla[i, col_pivote] * tabla[fila_pivote]
 
         base[fila_pivote] = col_pivote
+        x_actual = np.zeros(n + m)
+        for i, var in enumerate(base):
+            x_actual[var] = tabla[i, -1]
+        pivoteos[-1]["x"] = x_actual[:n].copy()
 
     # Las variables básicas toman el valor de la columna b; las no básicas, 0
     x = np.zeros(n + m)

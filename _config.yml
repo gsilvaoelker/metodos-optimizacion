@@ -8,6 +8,9 @@ logo: ""
 
 # Solo se incluyen los archivos listados en _toc.yml.
 only_build_toc_files: true
+exclude_patterns:
+  - .pytest_cache/**
+  - tests/**
 
 # -------------------------------------------------------------------------
 # Ejecución de notebooks
@@ -40,12 +43,14 @@ repository:
   branch: main
 
 html:
+  favicon: favicon.svg
   use_issues_button: false
   use_repository_button: true
   use_edit_page_button: false
   home_page_in_navbar: false
   extra_footer: |
     <p>INGT1030 — Métodos de Optimización · Universidad Mayor · Semestre 2026-2</p>
+    <p>Código: <a href="https://github.com/gsilvaoelker/metodos-optimizacion/blob/main/LICENSE-CODE">MIT</a> · Contenido educativo: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 
 # Agrega el botón "Abrir en Colab" en la barra superior de cada notebook.
 # Cada notebook incluye además su propia insignia de Colab en la primera celda,

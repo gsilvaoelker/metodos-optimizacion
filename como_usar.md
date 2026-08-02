@@ -22,8 +22,8 @@ solo tuya**: rompe lo que quieras, no afectas al sitio ni a tus compañeros.
 ## Los cinco pasos
 
 1. **Ejecuta todo primero.** `Entorno de ejecución → Ejecutar todas`, o
-   `Ctrl+F9`. Deberías obtener exactamente los mismos números que ves aquí. Si
-   no, avísale al profesor.
+   `Ctrl+F9`. Deberías obtener resultados numéricamente consistentes con los
+   que ves aquí; las últimas cifras pueden variar entre versiones de las bibliotecas.
 
 2. **Ubica la celda de parámetros**, en la sección 2:
 
@@ -43,6 +43,10 @@ solo tuya**: rompe lo que quieras, no afectas al sitio ni a tus compañeros.
 
 5. **Responde las preguntas de la sección 6.** Cada una tiene una respuesta que
    se ve en pantalla, no que se deduce en el aire.
+
+6. **Cierra cada unidad con la [autoevaluación](autoevaluacion).** Predice antes
+   de abrir las observaciones esperadas. Si solo reconoces la respuesta después
+   de verla, todavía no dominas el criterio.
 
 ## Estructura de cada capítulo
 

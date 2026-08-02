@@ -38,11 +38,14 @@ def newton_multivariado(f, grad_f, hess_f, x0, tau=1e-8, max_iter=100):
             break
 
         H = hess_f(x)
-        d = np.linalg.solve(H, -g)  # resolver H d = -grad f (más estable que invertir H)
+        try:
+            d = np.linalg.solve(H, -g)  # resolver H d = -grad f (más estable que invertir H)
+        except np.linalg.LinAlgError:
+            d = -g
+        if g @ d >= 0:
+            d = -g
 
-        alpha = 1.0
-        while f(x + alpha * d) > f(x) + 1e-4 * alpha * (g @ d) and alpha > 1e-10:
-            alpha *= 0.5
+        alpha = busqueda_armijo(f, x, d, f(x), g)
 
         x = x + alpha * d
         trayectoria.append(x.copy())
@@ -78,6 +81,9 @@ def bfgs(f, grad_f, x0, tau=1e-8, max_iter=200):
             break
 
         p = -Q @ g  # dirección de descenso BFGS
+        if g @ p >= 0:
+            Q = np.eye(n)
+            p = -g
         alpha = busqueda_armijo(f, x, p, f(x), g)
 
         x_nuevo = x + alpha * p
@@ -101,7 +107,7 @@ def bfgs(f, grad_f, x0, tau=1e-8, max_iter=200):
     return x, np.array(trayectoria), np.array(pasos)
 
 
-def newton_puro(grad_f, hess_f, x0, tol=1e-6, max_iter=50):
+def newton_puro(grad_f, hess_f, x0, tol=1e-6, max_iter=50, factible=None):
     """Método de Newton sin búsqueda de línea (paso completo, alpha = 1).
 
         x_{k+1} = x_k - H(x_k)^{-1} grad f(x_k)
@@ -117,6 +123,8 @@ def newton_puro(grad_f, hess_f, x0, tol=1e-6, max_iter=50):
     Devuelve (x_final, historial, detalles).
     """
     x = np.array(x0, dtype=float)
+    if factible is not None and not factible(x):
+        raise ValueError("x0 debe pertenecer al dominio de la función")
     historial = [x.copy()]
     detalles = []
 
@@ -128,6 +136,8 @@ def newton_puro(grad_f, hess_f, x0, tol=1e-6, max_iter=50):
         H = hess_f(x)
         H_inv = np.linalg.inv(H)
         x_nuevo = x - H_inv @ grad
+        if factible is not None and not factible(x_nuevo):
+            raise RuntimeError("Newton puro produjo un iterado fuera del dominio")
 
         detalles.append(
             {

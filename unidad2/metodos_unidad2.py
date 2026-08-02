@@ -56,21 +56,42 @@ def busqueda_armijo(f, x, d, f_x, grad_x, alpha0=1.0, rho=0.5, c1=1e-4, max_redu
     Devuelve el paso aceptado. Es una búsqueda de línea INEXACTA: no busca el
     alpha óptimo, solo uno suficientemente bueno, que es mucho más barato.
     """
+    if alpha0 <= 0:
+        raise ValueError("alpha0 debe ser positivo")
+    if not 0 < rho < 1:
+        raise ValueError("rho debe pertenecer a (0, 1)")
+    if not 0 < c1 < 1:
+        raise ValueError("c1 debe pertenecer a (0, 1)")
+    if max_reducciones < 1:
+        raise ValueError("max_reducciones debe ser al menos 1")
+
     alpha = alpha0
     pendiente = grad_x @ d  # derivada direccional; debe ser < 0 si d es de descenso
+    if pendiente >= 0:
+        raise ValueError("d debe ser una dirección de descenso: grad_f(x)'d < 0")
 
     for _ in range(max_reducciones):
         if f(x + alpha * d) <= f_x + c1 * alpha * pendiente:
             return alpha
         alpha *= rho
 
-    return alpha  # último alpha probado (muy pequeño, pero válido)
+    raise RuntimeError("Armijo no encontró un paso aceptable")
 
 
 # =========================================================================
 # 3. MÉTODOS DE DESCENSO DE PRIMER ORDEN
 # =========================================================================
-def descenso_gradiente_armijo(f, grad_f, x0, tau=1e-5, max_iter=5000):
+def descenso_gradiente_armijo(
+    f,
+    grad_f,
+    x0,
+    tau=1e-5,
+    max_iter=5000,
+    alpha0=1.0,
+    rho=0.5,
+    c1=1e-4,
+    max_reducciones=100,
+):
     """Descenso de gradiente con búsqueda de línea de Armijo.
 
         x_{k+1} = x_k - alpha_k * grad f(x_k)
@@ -93,7 +114,17 @@ def descenso_gradiente_armijo(f, grad_f, x0, tau=1e-5, max_iter=5000):
             break
 
         d = -g  # dirección de máximo descenso
-        alpha = busqueda_armijo(f, x, d, f(x), g)
+        alpha = busqueda_armijo(
+            f,
+            x,
+            d,
+            f(x),
+            g,
+            alpha0=alpha0,
+            rho=rho,
+            c1=c1,
+            max_reducciones=max_reducciones,
+        )
         x = x + alpha * d
 
         trayectoria.append(x.copy())
@@ -125,6 +156,8 @@ def gradiente_conjugado_fr(f, grad_f, x0, tau=1e-6, max_iter=20000):
         if np.linalg.norm(g) <= tau:
             break
 
+        if g @ p >= 0:
+            p = -g
         alpha = busqueda_armijo(f, x, p, f(x), g)
         x_nuevo = x + alpha * p
         g_nuevo = grad_f(x_nuevo)
@@ -157,9 +190,9 @@ def newton_sin_restricciones(grad_f, hess_f, x0, tol=1e-8, max_iter=20):
     for _ in range(max_iter):
         grad = grad_f(x)
         if np.linalg.norm(grad) < tol:
-            break
+            return x
         x = x - np.linalg.solve(hess_f(x), grad)
-    return x
+    raise RuntimeError("Newton sin restricciones no convergió dentro de max_iter")
 
 
 def minimizar_barrera_newton(dphi, d2phi, x0, factible, tol=1e-12, max_iter=100):
@@ -175,14 +208,27 @@ def minimizar_barrera_newton(dphi, d2phi, x0, factible, tol=1e-12, max_iter=100)
     la región factible, donde la barrera ni siquiera está definida. Si eso
     ocurre, el paso se reduce a la mitad hasta volver al interior.
     """
+    if tol <= 0 or max_iter < 1:
+        raise ValueError("tol debe ser positiva y max_iter debe ser al menos 1")
+
     x = float(x0)
+    if not factible(x):
+        raise ValueError("x0 debe estar en el interior estricto de la región factible")
+
     for _ in range(max_iter):
-        paso = dphi(x) / d2phi(x)
+        curvatura = d2phi(x)
+        if curvatura == 0:
+            raise ZeroDivisionError("la segunda derivada de la barrera es cero")
+        paso = dphi(x) / curvatura
         x_nuevo = x - paso
-        while not factible(x_nuevo):
+        for _ in range(100):
+            if factible(x_nuevo):
+                break
             paso /= 2.0
             x_nuevo = x - paso
+        else:
+            raise RuntimeError("no se pudo encontrar un paso factible")
         if abs(x_nuevo - x) < tol:
             return x_nuevo
         x = x_nuevo
-    return x
+    raise RuntimeError("Newton con barrera no convergió dentro de max_iter")

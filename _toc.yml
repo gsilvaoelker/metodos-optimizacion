@@ -11,6 +11,7 @@ parts:
   - caption: Antes de empezar
     chapters:
       - file: como_usar
+      - file: autoevaluacion
 
   - caption: Unidad 1 — Fundamentos
     chapters:

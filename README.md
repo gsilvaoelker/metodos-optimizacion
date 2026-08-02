@@ -62,8 +62,8 @@ no afectas a nadie y siempre puedes volver a empezar.
 Estos ejemplos no son para mirar. Son para que los rompas y veas qué pasa.
 
 1. **Ejecuta todo primero.** `Entorno de ejecución → Ejecutar todas`, o
-   `Ctrl+F9`. Deberías obtener exactamente los mismos números que ves en el
-   sitio. Si no, avísale al profesor.
+   `Ctrl+F9`. Deberías obtener resultados numéricamente consistentes con el
+   sitio; las últimas cifras pueden variar entre versiones de las bibliotecas.
 
 2. **Ubica la celda de parámetros.** Está en la sección 2 y se ve así:
 
@@ -123,6 +123,15 @@ sin copiar y pegar.** En Colab se descargan solos.
 Tus cambios **no se guardan solos**. Si quieres conservarlos:
 `Archivo → Guardar una copia en Drive`.
 
+## Licencias
+
+- El código, incluidas las celdas de código de los notebooks, usa la
+  [licencia MIT](LICENSE-CODE).
+- Los textos, ejercicios, figuras y demás contenido educativo original usan
+  [Creative Commons Atribución 4.0 Internacional](LICENSE-CONTENT).
+- La delimitación completa para archivos mixtos y las exclusiones de material
+  de terceros están en [LICENSE](LICENSE).
+
 ---
 
 <details>
@@ -136,14 +145,16 @@ Requiere Python 3.11 o superior.
 git clone https://github.com/gsilvaoelker/metodos-optimizacion.git
 cd metodos-optimizacion
 python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements-lock.txt
 ```
 
 ### Construir el libro
 
 ```bash
-jupyter-book build .                    # sitio en _build/html/
-jupyter-book build . --warningiserror   # modo estricto, igual que en CI
+jupyter-book build . --warningiserror   # ejecuta los 17 notebooks
+python scripts/postprocess_html.py _build/html
+python scripts/validate_site.py _build/html
+python -m pytest -q
 jupyter-book clean . --all              # partir de cero
 ```
 
@@ -181,7 +192,10 @@ el repositorio desde cero o se replica en otro curso.
 .github/workflows/publicar-sitio.yml   Construcción y despliegue automáticos
 _config.yml                            Configuración de Jupyter Book
 _toc.yml                               Tabla de contenidos
-requirements.txt                       Dependencias para construir el sitio
+requirements.txt                       Dependencias directas para construir
+requirements-lock.txt                  Entorno Python 3.11 reproducible
+scripts/                               Posproceso y validación del HTML
+tests/                                 Pruebas adversariales de métodos y notebooks
 intro.md                               Página de inicio
 como_usar.md                           Instrucciones para estudiantes
 unidad1/  metodos_unidad1.py  + 3 notebooks

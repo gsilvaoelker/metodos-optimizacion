@@ -4,9 +4,12 @@
 #
 # jupyter-book debe ser 1.x: la versión 2.x es una reescritura sobre MyST y ya
 # no usa el formato _config.yml / _toc.yml de este repositorio.
-jupyter-book>=1.0.4,<2
+jupyter-book==1.0.4.post1
+# 0.15.4 mantiene compatibilidad con sphinx-book-theme 1.1 y su menú móvil.
+pydata-sphinx-theme==0.15.4
 numpy>=1.26
 scipy>=1.11
 matplotlib>=3.8
 pandas>=2.1
 sympy>=1.12
+pytest>=8,<10

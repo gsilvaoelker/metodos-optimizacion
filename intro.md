@@ -11,6 +11,8 @@ para que la cambies, vuelvas a ejecutar y veas qué se mueve. Los métodos
 numéricos se entienden así, no leyéndolos.
 
 Si es tu primera vez, parte por [Cómo usar este sitio](como_usar).
+Al terminar cada unidad, usa la [autoevaluación](autoevaluacion) para comprobar
+que puedes distinguir evidencia numérica de una conclusión matemática.
 
 ## Unidad 1 — Fundamentos
 
@@ -56,12 +58,13 @@ conecta el curso con problemas que vas a encontrar fuera de él.
 
 El curso tiene una sola línea argumental, y conviene tenerla a la vista.
 
-**La Unidad 1 arma las herramientas.** Taylor entrega el modelo local que
-aproxima una función complicada por un polinomio simple; todos los métodos de
-descenso del curso minimizan, en cada iteración, una aproximación de Taylor. Los
-métodos de raíces resuelven $f(x)=0$, que es lo mismo que buscar un óptimo,
-porque la condición de optimalidad es $\nabla f(x^*) = 0$. Y las condiciones de
-optimalidad dicen cuándo parar y si el punto encontrado sirve.
+**La Unidad 1 arma las herramientas.** Taylor entrega modelos locales lineales
+y cuadráticos; varios métodos del curso los usan para construir direcciones o
+pasos. Los métodos de raíces resuelven ecuaciones $F(x)=0$. Eso no es lo mismo
+que optimizar, pero aparece al buscar puntos estacionarios mediante
+$F(x)=\nabla f(x)$. Las condiciones de optimalidad permiten clasificar esos
+candidatos; los criterios numéricos de parada solo indican cuándo detener el
+algoritmo.
 
 **La Unidad 2 construye el motor y choca con su límite.** El descenso de
 gradiente funciona, pero en un valle mal condicionado se arrastra. El gradiente
@@ -73,5 +76,8 @@ restricciones, y con ellas Lagrange, KKT, penalidad y barrera.
 consigue casi lo mismo estimándolo solo con gradientes, y por eso es el método
 por defecto de casi todos los solvers que vas a usar en tu vida profesional.
 
-**La Unidad 4 cambia las reglas.** Cuando todo es lineal, la solución es exacta,
-se alcanza en pasos finitos y siempre está en un vértice. Nada de tolerancias.
+**La Unidad 4 cambia las reglas.** En programación lineal, si existe un óptimo
+finito y la región factible tiene puntos extremos, al menos un punto extremo es
+óptimo. Simplex trabaja con aritmética finita y usa tolerancias en una
+implementación numérica; además debe detectar infactibilidad, no acotamiento y
+degeneración.
