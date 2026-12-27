@@ -57,3 +57,7 @@ Los algoritmos están en un archivo por unidad. Colab los descarga automáticame
 | Aparece `NameError` | Falta ejecutar una celda anterior. Ejecute todo el laboratorio |
 | Se modificó el código y no se puede recuperar | Cierre la pestaña y abra nuevamente el enlace desde el sitio |
 | Colab se desconectó por inactividad | Ejecute todo el laboratorio nuevamente |
+
+## Declaración de uso de inteligencia artificial
+
+Este sitio tiene fines exclusivamente educativos. Los textos, los ejercicios, el código, las figuras y el diseño se elaboraron con la asistencia de Claude Code, de Anthropic, a partir de los apuntes y las láminas del curso. Los resultados de los ejercicios se comprobaron numéricamente. El profesor del curso es responsable del contenido; si encuentra un error, comuníqueselo directamente.
