@@ -1,17 +1,15 @@
 """
-Funciones reutilizables de la Unidad 1 — Métodos de Optimización (INGT1030).
+Funciones reutilizables de la Unidad 1. Métodos de Optimización (ICIE1118-001).
 Universidad Mayor.
 
-Este módulo reúne los algoritmos que se usan en más de un notebook o que el
-estudiante va a necesitar en talleres, controles y unidades posteriores. Los
-notebooks lo importan en vez de volver a escribir el código.
+Reúne los algoritmos que usan los laboratorios de la Unidad 1.
 
 Dos grupos:
 
-  1. Raíces de ecuaciones no lineales (semana 4)
+  1. Raíces de ecuaciones no lineales (módulo 1.3)
      biseccion, newton_raphson, secante, errores_relativos
 
-  2. Clasificación de matrices simétricas (semana 7)
+  2. Clasificación de matrices simétricas (módulo 1.4)
      es_diagonal_dominante, clasificar_matriz
 """
 
@@ -66,8 +64,7 @@ def newton_raphson(f, df, x0, tol=TOL, max_iter=MAX_ITER):
     """Método de Newton-Raphson.
 
     Usa la tangente de f en cada punto: x_{k+1} = x_k - f(x_k)/f'(x_k).
-    Converge muy rápido (cuadráticamente) cuando la semilla es razonable,
-    pero requiere conocer (o aproximar) la derivada.
+    Cerca de una raíz simple converge cuadráticamente. Requiere la derivada.
 
     Devuelve (raiz, historial), con historial[0] = x0.
     """
@@ -159,14 +156,16 @@ def es_diagonal_dominante(A):
     if A.ndim != 2 or A.shape[0] != A.shape[1]:
         raise ValueError("A debe ser una matriz cuadrada")
     n = A.shape[0]
-    return all(abs(A[i, i]) > sum(abs(A[i, j]) for j in range(n) if j != i) for i in range(n))
+    return all(
+        abs(A[i, i]) > sum(abs(A[i, j]) for j in range(n) if j != i) for i in range(n)
+    )
 
 
 def clasificar_matriz(A, tol=None):
     """Clasifica una matriz simétrica por definitud.
 
-    Usa las dos caracterizaciones equivalentes vistas en clase:
-      (a) el signo de los autovalores;
+    Usa dos criterios:
+      (a) el signo de los valores propios;
       (b) el criterio de Sylvester (menores principales dominantes, es decir
           los determinantes de las submatrices superiores izquierdas).
 
@@ -176,7 +175,7 @@ def clasificar_matriz(A, tol=None):
 
     Esta función solo clasifica la matriz. La interpretación en términos de
     FONC/SONC/SOSC depende del contexto (solo aplica si A es el Hessiano
-    evaluado en un punto crítico) y por eso se hace en el notebook.
+    evaluado en un punto estacionario) y por eso se hace en el notebook.
     """
     A = np.asarray(A, dtype=float)
     if A.ndim != 2 or A.shape[0] != A.shape[1]:

@@ -1,127 +1,60 @@
 # Métodos de Optimización
 
-Ejemplos en Python de **INGT1030**, Universidad Mayor.
+Laboratorios computacionales del curso ICIE1118-001, Escuela de Ingeniería, Universidad Mayor. Primer semestre 2027. Profesor: Gerardo Silva Oelker.
 
-### 📘 Sitio del curso: <https://gsilvaoelker.github.io/metodos-optimizacion/>
+Sitio del curso: <https://gsilvaoelker.github.io/metodos-optimizacion/>
 
----
+Cada laboratorio es un notebook de Python que resuelve un problema de los apuntes y termina con ejercicios. La numeración es la misma de los apuntes y de las láminas. Los notebooks se pueden leer en el sitio o ejecutar en Google Colab, sin instalar programas. Las instrucciones están en la página [Uso del sitio](https://gsilvaoelker.github.io/metodos-optimizacion/como_usar.html).
 
-## Empieza aquí
+## Laboratorios
 
-**No necesitas instalar nada.** Cada ejemplo es un *notebook*: un documento que
-mezcla la explicación, el código y los resultados, y que puedes ejecutar y
-modificar desde el navegador.
+**Unidad 1. Fundamentos matemáticos**
 
-Haz clic en el botón para abrirlo en Google Colab (necesitas tu cuenta Google,
-sirve la institucional):
-
-**Unidad 1 — Fundamentos**
-
-| Semana | Tema | Abrir |
+| Laboratorio | Módulo | Google Colab |
 |---|---|---|
-| 3 | Series de Taylor | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/01_series_taylor.ipynb) |
-| 4 | Ecuaciones no lineales: bisección, Newton-Raphson y secante | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/02_ecuaciones_no_lineales_tir.ipynb) |
-| 7 | Condiciones de optimalidad (FONC/SONC/SOSC) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/03_condiciones_optimalidad.ipynb) |
+| 1.2.1 Series de Taylor en una variable | 1.2 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/01_series_taylor.ipynb) |
+| 1.3.1 Cálculo numérico de la TIR | 1.3 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/02_ecuaciones_no_lineales_tir.ipynb) |
+| 1.4.1 Condiciones FONC, SONC y SOSC | 1.4 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad1/03_condiciones_optimalidad.ipynb) |
 
-**Unidad 2 — Métodos de gradiente y restricciones**
+**Unidad 2. Métodos de primer orden y optimización con restricciones**
 
-| Semana | Tema | Abrir |
+| Laboratorio | Módulo | Google Colab |
 |---|---|---|
-| 8 | Convexidad | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/01_convexidad.ipynb) |
-| 8–9 | Descenso de gradiente con Armijo | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/02_descenso_gradiente_armijo.ipynb) |
-| 9 | Gradiente conjugado (Fletcher-Reeves) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/03_gradiente_conjugado.ipynb) |
-| 9 | Aplicación: localización de instalaciones | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/04_aplicacion_localizacion_instalaciones.ipynb) |
-| 11 | Multiplicadores de Lagrange | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/05_multiplicadores_lagrange.ipynb) |
-| 11 | Condiciones KKT | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/06_condiciones_kkt.ipynb) |
-| 11 | Método de penalidad cuadrática | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/07_metodo_penalidad.ipynb) |
-| 11 | Método de punto interior | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/08_metodo_punto_interior.ipynb) |
-| — | Aplicación: entrenar un modelo de lenguaje 🔹 | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/09_aplicacion_modelo_lenguaje.ipynb) |
+| 2.1.1 Convexidad de conjuntos y funciones | 2.1 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/01_convexidad.ipynb) |
+| 2.2.1 Descenso de gradiente con Armijo | 2.2 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/02_descenso_gradiente_armijo.ipynb) |
+| 2.2.2 Gradiente conjugado de Fletcher–Reeves | 2.2 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/03_gradiente_conjugado.ipynb) |
+| 2.2.3 Localización de instalaciones | 2.2 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/04_aplicacion_localizacion_instalaciones.ipynb) |
+| 2.3.1 Multiplicadores de Lagrange | 2.3 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/05_multiplicadores_lagrange.ipynb) |
+| 2.4.1 Condiciones KKT | 2.4 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/06_condiciones_kkt.ipynb) |
+| 2.5.1 Penalidad cuadrática | 2.5 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/07_metodo_penalidad.ipynb) |
+| 2.5.2 Punto interior | 2.5 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/08_metodo_punto_interior.ipynb) |
+| Complementario. Entrenamiento de un modelo de lenguaje | 2.2 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad2/09_aplicacion_modelo_lenguaje.ipynb) |
 
-**Unidad 3 — Métodos de segundo orden**
+**Unidad 3. Métodos de segundo orden**
 
-| Semana | Tema | Abrir |
+| Laboratorio | Módulo | Google Colab |
 |---|---|---|
-| 13 | Newton multivariado | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/01_newton_multivariado.ipynb) |
-| 13 | Cuasi-Newton BFGS | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/02_bfgs.ipynb) |
-| 13 | Aplicación: minimización de costos | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/03_aplicacion_minimizacion_costos.ipynb) |
-| — | Aplicación: volatilidad implícita 🔹 | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/04_aplicacion_volatilidad_implicita.ipynb) |
+| 3.1.1 Newton multivariado | 3.1 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/01_newton_multivariado.ipynb) |
+| 3.1.2 BFGS | 3.1 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/02_bfgs.ipynb) |
+| 3.2.1 Costo de una línea de transmisión | 3.2 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/03_aplicacion_minimizacion_costos.ipynb) |
+| 3.2.2 Volatilidad implícita de una opción (complementario) | 3.2 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad3/04_aplicacion_volatilidad_implicita.ipynb) |
 
-**Unidad 4 — Optimización lineal**
+**Unidad 4. Optimización lineal**
 
-| Semana | Tema | Abrir |
+| Laboratorio | Módulo | Google Colab |
 |---|---|---|
-| 14 | Programación lineal y método Simplex | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad4/01_metodo_simplex.ipynb) |
+| 4.1.1 Método Simplex | 4.1 | [Abrir](https://colab.research.google.com/github/gsilvaoelker/metodos-optimizacion/blob/main/unidad4/01_metodo_simplex.ipynb) |
 
-Al abrirlo, Colab crea **una copia solo tuya**. Puedes romper lo que quieras:
-no afectas a nadie y siempre puedes volver a empezar.
+Los laboratorios complementarios no entran en las evaluaciones.
 
-🔹 **Material complementario**: no entra en las evaluaciones.
+## Código de los métodos
 
-## Cómo trabajar un notebook
-
-Estos ejemplos no son para mirar. Son para que los rompas y veas qué pasa.
-
-1. **Ejecuta todo primero.** `Entorno de ejecución → Ejecutar todas`, o
-   `Ctrl+F9`. Deberías obtener resultados numéricamente consistentes con el
-   sitio; las últimas cifras pueden variar entre versiones de las bibliotecas.
-
-2. **Ubica la celda de parámetros.** Está en la sección 2 y se ve así:
-
-   ```python
-   # ---- PARÁMETROS DEL ESTUDIANTE -----------------------------------------
-   ORDEN_MAXIMO = 4
-   # ------------------------------------------------------------------------
-   ```
-
-   Es la única que necesitas editar.
-
-3. **Cambia un solo valor** y vuelve a ejecutar todo. Si cambias varios a la
-   vez, no vas a saber cuál causó qué: ese es el error más común.
-
-4. **Predice antes de ejecutar.** Escribe qué esperas que pase. Cuando el
-   resultado te contradice es cuando de verdad aprendes algo.
-
-5. **Responde las preguntas de la sección 6.** Están al final de cada notebook
-   y cada una tiene una respuesta observable en pantalla.
-
-## Cómo está armado cada notebook
-
-Todos siguen el mismo orden, así sabes dónde buscar:
-
-| Sección | Qué encuentras |
+| Archivo | Métodos |
 |---|---|
-| Objetivo | Qué se resuelve y por qué importa |
-| 1. Explicación matemática | Las fórmulas, lo mínimo necesario |
-| 2. Parámetros modificables | **La celda que editas** |
-| 3. Implementación | El código del método numérico |
-| 4. Resultados numéricos | Tablas de valores y convergencia |
-| 5. Gráficos | Lo que acabas de calcular, dibujado |
-| 6. Preguntas | Qué cambiar y qué observar |
-
-Los algoritmos están en un módulo por unidad, en vez de copiados en cada
-notebook. La sección 3 te muestra el código completo igual.
-
-| Módulo | Qué contiene |
-|---|---|
-| `unidad1/metodos_unidad1.py` | Bisección, Newton-Raphson, secante, clasificación de matrices |
-| `unidad2/metodos_unidad2.py` | Armijo, descenso de gradiente, gradiente conjugado, Newton para penalidad y barrera |
-| `unidad3/metodos_unidad3.py` | Newton multivariado, BFGS, Newton puro |
-| `unidad4/metodos_unidad4.py` | Simplex tabular |
-
-**Para los talleres puedes importar el módulo que necesites y usar los métodos
-sin copiar y pegar.** En Colab se descargan solos.
-
-## Si algo sale mal
-
-| Problema | Solución |
-|---|---|
-| Los números no calzan con el sitio | `Entorno de ejecución → Reiniciar y ejecutar todo` |
-| Rompiste el notebook sin remedio | `Entorno de ejecución → Restablecer el entorno` y recarga la página |
-| `NameError: name '...' is not defined` | Ejecutaste una celda sin las anteriores. Ejecuta todo desde arriba |
-| Colab se desconectó | Normal si lo dejaste inactivo. Vuelve a ejecutar todo |
-
-Tus cambios **no se guardan solos**. Si quieres conservarlos:
-`Archivo → Guardar una copia en Drive`.
+| `unidad1/metodos_unidad1.py` | Bisección, Newton–Raphson, secante y clasificación de matrices |
+| `unidad2/metodos_unidad2.py` | Búsqueda de Armijo, descenso de gradiente, gradiente conjugado y subproblemas de penalidad y barrera |
+| `unidad3/metodos_unidad3.py` | Newton amortiguado, BFGS y Newton con paso completo |
+| `unidad4/metodos_unidad4.py` | Simplex en forma de tablas |
 
 ## Licencias
 
@@ -132,10 +65,7 @@ Tus cambios **no se guardan solos**. Si quieres conservarlos:
 - La delimitación completa para archivos mixtos y las exclusiones de material
   de terceros están en [LICENSE](LICENSE).
 
----
-
-<details>
-<summary><b>Para el equipo docente: construir y publicar el sitio</b></summary>
+## Construcción y publicación
 
 ### Trabajar localmente
 
@@ -155,36 +85,39 @@ jupyter-book build . --warningiserror   # ejecuta los 17 notebooks
 python scripts/postprocess_html.py _build/html
 python scripts/validate_site.py _build/html
 python -m pytest -q
-jupyter-book clean . --all              # partir de cero
+jupyter-book clean . --all              # borra la construcción anterior
 ```
 
-Los notebooks se **re-ejecutan en cada construcción** (`execute_notebooks:
-force`), así que el sitio nunca muestra resultados obsoletos y la construcción
-falla si un notebook se rompe. Para depurar uno solo:
+Los notebooks se ejecutan en cada construcción (`execute_notebooks: force`), y
+la construcción falla si alguno entrega un error. Para revisar uno solo:
 `cd unidad1 && jupyter execute <notebook>.ipynb`.
 
 ### Publicar
 
-Automático: `.github/workflows/publicar-sitio.yml` construye y despliega en cada
-`push` a `main`. Basta con `git push`.
+El archivo `.github/workflows/publicar-sitio.yml` construye y publica el sitio con cada
+`push` a `main`. En *Settings → Pages → Source* debe estar seleccionado *GitHub Actions*.
 
-La configuración inicial (repositorio público + *Settings → Pages → Source →
-GitHub Actions*) **ya está hecha**. Solo hace falta repetirla si se reconstruye
-el repositorio desde cero o se replica en otro curso.
+### Modificar un módulo de Python
+
+La primera celda de cada notebook verifica la suma sha256 de los archivos
+`metodos_unidadN.py` que descarga en Colab. Si se modifica uno de ellos, se debe
+actualizar esa suma en los notebooks que lo usan (`shasum -a 256 <archivo>`). La
+prueba `tests/test_notebooks.py` detecta las sumas desactualizadas.
 
 ### Agregar una unidad
 
-1. Crea `unidadN/` con los notebooks y, si aplica, `metodos_unidadN.py`.
-2. Agrega el bloque en `_toc.yml` (rutas **sin** la extensión `.ipynb`):
+1. Cree `unidadN/` con los notebooks y, si aplica, `metodos_unidadN.py`.
+2. Agregue el bloque en `_toc.yml` (rutas **sin** la extensión `.ipynb`):
 
    ```yaml
-     - caption: Unidad N — Título
+     - caption: Unidad N. Título
        chapters:
          - file: unidadN/01_nombre
+           title: N.M.K Nombre breve
    ```
 
-3. Agrega la fila en la tabla de `intro.md` y en la de este README.
-4. `git push`.
+3. Agregue la fila en la tabla de `intro.md` y en la de este README.
+4. Publique con `git push`.
 
 ### Estructura
 
@@ -192,32 +125,27 @@ el repositorio desde cero o se replica en otro curso.
 .github/workflows/publicar-sitio.yml   Construcción y despliegue automáticos
 _config.yml                            Configuración de Jupyter Book
 _toc.yml                               Tabla de contenidos
+_static/curso.css                      Diseño del sitio
 requirements.txt                       Dependencias directas para construir
 requirements-lock.txt                  Entorno Python 3.11 reproducible
 scripts/                               Posproceso y validación del HTML
-tests/                                 Pruebas adversariales de métodos y notebooks
+tests/                                 Pruebas de los métodos y de los notebooks
 intro.md                               Página de inicio
 como_usar.md                           Instrucciones para estudiantes
+autoevaluacion.md                      Controles por unidad
 unidad1/  metodos_unidad1.py  + 3 notebooks
 unidad2/  metodos_unidad2.py  + 9 notebooks
 unidad3/  metodos_unidad3.py  + 4 notebooks
 unidad4/  metodos_unidad4.py  + 1 notebook
 ```
 
-Los módulos de la Unidad 3 importan de `metodos_unidad2` (Armijo y Rosenbrock),
-para no repetir código. La celda de preparación de cada notebook resuelve eso
-automáticamente, tanto al construir el sitio como en Colab.
+El módulo de la Unidad 3 importa funciones de `metodos_unidad2`. La celda de preparación de cada
+notebook lo resuelve tanto al construir el sitio como en Colab.
 
 ### Problemas frecuentes
 
-- **`jupyter-book: command not found`** — falta activar el entorno virtual.
-- **El workflow pasa pero el sitio da 404** — *Settings → Pages → Source* debe
-  ser **GitHub Actions**.
-- **En Colab falla `import metodos_unidad1`** — el repositorio debe ser público
-  y la rama llamarse `main`; la primera celda descarga el módulo desde
-  `raw.githubusercontent.com`. Si cambias uno u otro, actualiza `URL_BASE` en
-  los notebooks 02 y 03.
-- **Error de formato en `_config.yml`** — verifica que `jupyter-book` siga
-  siendo 1.x. La versión 2.x usa un formato incompatible.
-
-</details>
+- `jupyter-book: command not found`: falta activar el entorno virtual.
+- El sitio entrega un error 404: revise *Settings → Pages → Source*.
+- En Colab falla la descarga de un módulo: el repositorio debe ser público y la
+  rama llamarse `main`. Si cambia uno u otro, actualice la dirección en la celda de preparación.
+- Error de formato en `_config.yml`: el sitio usa Jupyter Book 1.x. La versión 2 no es compatible.

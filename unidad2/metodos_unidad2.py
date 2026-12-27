@@ -1,5 +1,5 @@
 """
-Funciones reutilizables de la Unidad 2 — Métodos de Optimización (INGT1030).
+Funciones reutilizables de la Unidad 2. Métodos de Optimización (ICIE1118-001).
 Universidad Mayor.
 
 Métodos de primer orden y optimización con restricciones. Los notebooks de la
@@ -47,14 +47,16 @@ def hess_rosenbrock(x):
 # =========================================================================
 # 2. BÚSQUEDA DE LÍNEA DE ARMIJO (BACKTRACKING)
 # =========================================================================
-def busqueda_armijo(f, x, d, f_x, grad_x, alpha0=1.0, rho=0.5, c1=1e-4, max_reducciones=100):
+def busqueda_armijo(
+    f, x, d, f_x, grad_x, alpha0=1.0, rho=0.5, c1=1e-4, max_reducciones=100
+):
     """Backtracking de Armijo: reduce alpha hasta cumplir la condición de
     descenso suficiente
 
         f(x + alpha*d)  <=  f(x) + c1 * alpha * grad f(x)' d
 
-    Devuelve el paso aceptado. Es una búsqueda de línea INEXACTA: no busca el
-    alpha óptimo, solo uno suficientemente bueno, que es mucho más barato.
+    Devuelve el paso aceptado. Es una búsqueda de línea inexacta: no calcula
+    el alpha óptimo, sino uno que asegura una disminución suficiente de f.
     """
     if alpha0 <= 0:
         raise ValueError("alpha0 debe ser positivo")
@@ -181,10 +183,9 @@ def newton_sin_restricciones(grad_f, hess_f, x0, tol=1e-8, max_iter=20):
     """Método de Newton puro (sin búsqueda de línea) para minimizar una
     función sin restricciones.
 
-    Se usa para resolver los subproblemas del método de penalidad. Cuando la
-    función penalizada es cuadrática, Newton converge en UNA sola iteración
-    para cualquier valor de rho, mientras que un paso fijo de descenso se
-    vuelve inestable al crecer rho (porque la curvatura crece con rho).
+    Se usa para resolver los subproblemas del método de penalidad. Si la
+    función penalizada es cuadrática en la zona que recorre el método, Newton
+    converge en una iteración para cualquier valor de rho.
     """
     x = np.array(x0, dtype=float)
     for _ in range(max_iter):
@@ -203,10 +204,8 @@ def minimizar_barrera_newton(dphi, d2phi, x0, factible, tol=1e-12, max_iter=100)
     factible    : función que devuelve True si el punto está en el interior
                   estricto de la región factible.
 
-    La salvaguarda es imprescindible: la barrera tiene curvatura que crece sin
-    límite cerca de la frontera, así que un paso completo puede saltar fuera de
-    la región factible, donde la barrera ni siquiera está definida. Si eso
-    ocurre, el paso se reduce a la mitad hasta volver al interior.
+    Un paso completo puede salir de la región factible, donde la barrera no está
+    definida. En ese caso el paso se divide por dos hasta volver al interior.
     """
     if tol <= 0 or max_iter < 1:
         raise ValueError("tol debe ser positiva y max_iter debe ser al menos 1")

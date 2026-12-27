@@ -1,83 +1,53 @@
 # Métodos de Optimización
 
-**INGT1030 — Universidad Mayor · Semestre 2026-2**
+ICIE1118-001, Escuela de Ingeniería, Universidad Mayor\
+Primer semestre 2027\
 Profesor: Gerardo Silva Oelker
 
-Aquí están los ejemplos en Python del curso. Puedes **leerlos en este sitio** o
-**abrirlos y ejecutarlos en Google Colab** con un clic, sin instalar nada.
+Este sitio reúne los laboratorios computacionales del curso. Cada laboratorio resuelve en Python un problema tratado en los apuntes y en las láminas, permite modificar sus datos y termina con ejercicios que incluyen un resultado para comprobar.
 
-No son demostraciones cerradas. Cada uno tiene una celda de parámetros hecha
-para que la cambies, vuelvas a ejecutar y veas qué se mueve. Los métodos
-numéricos se entienden así, no leyéndolos.
+La numeración de unidades, módulos, secciones, ejemplos y laboratorios es la misma en los apuntes, en las láminas y en este sitio. Al inicio de cada laboratorio se indican las secciones que conviene estudiar antes.
 
-Si es tu primera vez, parte por [Cómo usar este sitio](como_usar).
-Al terminar cada unidad, usa la [autoevaluación](autoevaluacion) para comprobar
-que puedes distinguir evidencia numérica de una conclusión matemática.
+- [Uso del sitio](como_usar): lectura, ejecución en Google Colab y problemas frecuentes.
+- [Autoevaluación](autoevaluacion): controles breves por unidad, con su resolución.
 
-## Unidad 1 — Fundamentos
+## Unidad 1. Fundamentos matemáticos
 
-| Semana | Capítulo | Qué vas a hacer |
-|---|---|---|
-| 3 | [Series de Taylor](unidad1/01_series_taylor) | Aproximar una función por polinomios y medir cuánto te puedes alejar antes de que la aproximación deje de servir |
-| 4 | [Ecuaciones no lineales](unidad1/02_ecuaciones_no_lineales_tir) | Resolver $f(x)=0$ con bisección, Newton-Raphson y secante, y ver por qué uno necesita 6 iteraciones y otro 30. Aplicación: la TIR de un proyecto |
-| 7 | [Condiciones de optimalidad](unidad1/03_condiciones_optimalidad) | Encontrar puntos candidatos a óptimo y decidir si son mínimo, máximo o punto de silla |
+| Laboratorio | Contenido | Secciones | Ejemplos y ejercicios de los apuntes |
+|---|---|---|---|
+| [1.2.1 Series de Taylor](unidad1/01_series_taylor) | Aproximación de una función por polinomios y medición del error | 1.2.4, 1.2.5 | 1.2.10, 1.2.11 |
+| [1.3.1 Cálculo numérico de la TIR](unidad1/02_ecuaciones_no_lineales_tir) | Bisección, Newton–Raphson y secante en la evaluación de un proyecto | 1.3.1 a 1.3.6 | 1.3.6 |
+| [1.4.1 Condiciones FONC, SONC y SOSC](unidad1/03_condiciones_optimalidad) | Cálculo y clasificación de puntos estacionarios | 1.4.5 a 1.4.7 | 1.4.8, 1.4.9, 1.4.10 |
 
-## Unidad 2 — Métodos de gradiente y restricciones
+El módulo 1.1, Álgebra lineal, no tiene laboratorio propio.
 
-| Semana | Capítulo | Qué vas a hacer |
-|---|---|---|
-| 8 | [Convexidad](unidad2/01_convexidad) | Verificar por qué la convexidad convierte un mínimo local en global |
-| 8–9 | [Descenso de gradiente con Armijo](unidad2/02_descenso_gradiente_armijo) | Programar el método de descenso más simple y descubrir dónde fracasa |
-| 9 | [Gradiente conjugado](unidad2/03_gradiente_conjugado) | Arreglar ese fracaso con dos líneas de código y ganar un factor de 30 |
-| 9 | [Localización de instalaciones](unidad2/04_aplicacion_localizacion_instalaciones) | Decidir dónde instalar un centro de distribución para seis tiendas |
-| 11 | [Multiplicadores de Lagrange](unidad2/05_multiplicadores_lagrange) | Optimizar cuando el punto está obligado a estar sobre una curva |
-| 11 | [Condiciones KKT](unidad2/06_condiciones_kkt) | Usar las KKT como test para descartar candidatos que no pueden ser óptimos |
-| 11 | [Método de penalidad](unidad2/07_metodo_penalidad) | Convertir un problema con restricciones en una secuencia sin restricciones |
-| 11 | [Método de punto interior](unidad2/08_metodo_punto_interior) | Lo mismo, pero sin salirte nunca de la región factible |
-| — | [Entrenar un modelo de lenguaje](unidad2/09_aplicacion_modelo_lenguaje) 🔹 | Entrenar un LLM diminuto con el mismo Armijo de la semana 8 |
+## Unidad 2. Métodos de primer orden y optimización con restricciones
 
-## Unidad 3 — Métodos de segundo orden
+| Laboratorio | Contenido | Secciones | Ejemplos y ejercicios de los apuntes |
+|---|---|---|---|
+| [2.1.1 Convexidad de conjuntos y funciones](unidad2/01_convexidad) | Comprobación numérica de la definición y sus límites | 2.1.5, 2.1.6 | 2.1.8, 2.1.9 |
+| [2.2.1 Descenso de gradiente con Armijo](unidad2/02_descenso_gradiente_armijo) | Trayectoria y convergencia en la función de Rosenbrock | 2.1.3, 2.2.1, 2.2.2, 2.2.7 | 2.2.4, 2.2.6, 2.2.7, 2.2.9 |
+| [2.2.2 Gradiente conjugado de Fletcher–Reeves](unidad2/03_gradiente_conjugado) | Comparación con el descenso de gradiente | 2.2.4, 2.2.5, 2.2.7 | 2.2.11, 2.2.13, 2.2.14 |
+| [2.2.3 Localización de instalaciones](unidad2/04_aplicacion_localizacion_instalaciones) | Ubicación de un centro de distribución para seis tiendas | 2.2.6, 2.2.7 | 2.2.15 |
+| [2.3.1 Multiplicadores de Lagrange](unidad2/05_multiplicadores_lagrange) | Solución simbólica y sensibilidad del valor óptimo | 2.3.3, 2.3.4 | 2.3.2 |
+| [2.4.1 Condiciones KKT](unidad2/06_condiciones_kkt) | Evaluación de las cuatro condiciones en puntos dados | 2.4.2, 2.4.3 | 2.4.2, 2.4.3 |
+| [2.5.1 Penalidad cuadrática](unidad2/07_metodo_penalidad) | Error y condicionamiento según el parámetro de penalidad | 2.5.1, 2.5.3, 2.5.5 | 2.5.4 |
+| [2.5.2 Punto interior](unidad2/08_metodo_punto_interior) | Barrera inversa y barrera logarítmica | 2.5.2, 2.5.3, 2.5.5 | 2.5.6, 2.5.7 |
+| [Complementario. Entrenamiento de un modelo de lenguaje](unidad2/09_aplicacion_modelo_lenguaje) | Descenso de gradiente aplicado a la predicción de palabras | 2.2.7 | |
 
-| Semana | Capítulo | Qué vas a hacer |
-|---|---|---|
-| 13 | [Newton multivariado](unidad3/01_newton_multivariado) | Usar la curvatura para resolver en 21 iteraciones lo que al gradiente le costaba 20000 |
-| 13 | [BFGS](unidad3/02_bfgs) | Conseguir casi la velocidad de Newton sin calcular el Hessiano |
-| 13 | [Minimización de costos](unidad3/03_aplicacion_minimizacion_costos) | Diseñar una línea de transmisión de 100 MW al mínimo costo |
-| — | [Volatilidad implícita](unidad3/04_aplicacion_volatilidad_implicita) 🔹 | Deducir con Black-Scholes qué riesgo está cobrando el mercado |
+## Unidad 3. Métodos de segundo orden
 
-## Unidad 4 — Optimización lineal
+| Laboratorio | Contenido | Secciones | Ejemplos y ejercicios de los apuntes |
+|---|---|---|---|
+| [3.1.1 Newton multivariado](unidad3/01_newton_multivariado) | Método amortiguado y convergencia cuadrática | 3.1.2, 3.1.5 | 3.1.4, 3.1.5, 3.1.6 |
+| [3.1.2 BFGS](unidad3/02_bfgs) | Aproximación de la inversa del Hessiano con gradientes | 3.1.3 a 3.1.5 | 3.1.7 |
+| [3.2.1 Costo de una línea de transmisión](unidad3/03_aplicacion_minimizacion_costos) | Conductancia y voltaje de costo mínimo | 3.2.1, 3.2.3 | 3.2.1 |
+| [3.2.2 Volatilidad implícita de una opción](unidad3/04_aplicacion_volatilidad_implicita) (complementario) | Calibración del modelo de Black–Scholes | 3.2.2, 3.2.3 | 3.2.2 |
 
-| Semana | Capítulo | Qué vas a hacer |
-|---|---|---|
-| 14 | [Método Simplex](unidad4/01_metodo_simplex) | Resolver un problema de mezcla de producción de forma exacta y finita |
+## Unidad 4. Optimización lineal
 
-🔹 **Material complementario**: no entra en las evaluaciones. Está aquí porque
-conecta el curso con problemas que vas a encontrar fuera de él.
+| Laboratorio | Contenido | Secciones | Ejemplos y ejercicios de los apuntes |
+|---|---|---|---|
+| [4.1.1 Método Simplex](unidad4/01_metodo_simplex) | Mezcla de producción, holguras y precios sombra | 4.1.2 a 4.1.6 | 4.1.1 a 4.1.4 |
 
-## Cómo se encadena todo
-
-El curso tiene una sola línea argumental, y conviene tenerla a la vista.
-
-**La Unidad 1 arma las herramientas.** Taylor entrega modelos locales lineales
-y cuadráticos; varios métodos del curso los usan para construir direcciones o
-pasos. Los métodos de raíces resuelven ecuaciones $F(x)=0$. Eso no es lo mismo
-que optimizar, pero aparece al buscar puntos estacionarios mediante
-$F(x)=\nabla f(x)$. Las condiciones de optimalidad permiten clasificar esos
-candidatos; los criterios numéricos de parada solo indican cuándo detener el
-algoritmo.
-
-**La Unidad 2 construye el motor y choca con su límite.** El descenso de
-gradiente funciona, pero en un valle mal condicionado se arrastra. El gradiente
-conjugado lo mejora usando memoria de la dirección anterior. Después aparecen las
-restricciones, y con ellas Lagrange, KKT, penalidad y barrera.
-
-**La Unidad 3 resuelve el límite usando la segunda derivada.** Newton convierte
-20000 iteraciones en 21, al precio de calcular e invertir el Hessiano. BFGS
-consigue casi lo mismo estimándolo solo con gradientes, y por eso es el método
-por defecto de casi todos los solvers que vas a usar en tu vida profesional.
-
-**La Unidad 4 cambia las reglas.** En programación lineal, si existe un óptimo
-finito y la región factible tiene puntos extremos, al menos un punto extremo es
-óptimo. Simplex trabaja con aritmética finita y usa tolerancias en una
-implementación numérica; además debe detectar infactibilidad, no acotamiento y
-degeneración.
+Los laboratorios complementarios no entran en las evaluaciones.

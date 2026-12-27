@@ -1,5 +1,5 @@
 """
-Funciones reutilizables de la Unidad 4 — Métodos de Optimización (INGT1030).
+Funciones reutilizables de la Unidad 4. Métodos de Optimización (ICIE1118-001).
 Universidad Mayor.
 
 Optimización lineal: método Simplex en forma tabular.
@@ -13,7 +13,7 @@ def simplex_tabular(c, A, b, verboso=True, max_iter=1000, tol=1e-10):
     con el método Simplex en forma tabular (tableau).
 
     Parte del origen, que es factible porque todas las restricciones son "<="
-    con lado derecho no negativo. Por eso no hace falta el método de dos fases.
+    con lado derecho no negativo.
 
     c : coeficientes de la función objetivo (longitud n)
     A : matriz de restricciones (m x n)
@@ -57,7 +57,7 @@ def simplex_tabular(c, A, b, verboso=True, max_iter=1000, tol=1e-10):
         # Regla de Bland: el menor índice elegible entra, para evitar ciclos.
         col_pivote = int(np.flatnonzero(tabla[-1, :-1] < -tol)[0])
 
-        # Prueba de la razón mínima: variable que SALE
+        # Prueba de la razón mínima: variable que sale
         razones = np.full(m, np.inf)
         for i in range(m):
             if tabla[i, col_pivote] > tol:

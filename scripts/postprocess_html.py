@@ -9,23 +9,23 @@ from pathlib import Path
 
 
 ALT_BY_PAGE = {
-    "unidad1/01_series_taylor.html": "Función original y aproximaciones de Taylor de distintos órdenes.",
-    "unidad1/02_ecuaciones_no_lineales_tir.html": "VPN y comparación de convergencia de bisección, Newton y secante.",
-    "unidad1/03_condiciones_optimalidad.html": "Curvas de nivel, superficie y ejes principales del Hessiano.",
-    "unidad2/01_convexidad.html": "Curva, cuerda elegida y brecha de convexidad muestreada.",
-    "unidad2/02_descenso_gradiente_armijo.html": "Trayectoria de Armijo en Rosenbrock y normas de convergencia.",
-    "unidad2/03_gradiente_conjugado.html": "Trayectorias y convergencia de descenso y gradiente conjugado.",
-    "unidad2/04_aplicacion_localizacion_instalaciones.html": "Mapa de costos, tiendas y trayectoria hacia la localización calculada.",
-    "unidad2/05_multiplicadores_lagrange.html": "Restricción, curvas de nivel y candidato estacionario de Lagrange.",
-    "unidad2/06_condiciones_kkt.html": "Región factible, curvas de nivel y candidatos evaluados con KKT.",
-    "unidad2/07_metodo_penalidad.html": "Trayectoria exterior e infactibilidad del método de penalidad.",
-    "unidad2/08_metodo_punto_interior.html": "Trayectoria interior y distancia a la frontera para la barrera.",
-    "unidad2/09_aplicacion_modelo_lenguaje.html": "Pérdida de entrenamiento y matriz de probabilidades del modelo lineal.",
-    "unidad3/01_newton_multivariado.html": "Trayectorias y convergencia de Newton y descenso en Rosenbrock.",
-    "unidad3/02_bfgs.html": "Trayectoria de BFGS y norma del gradiente por iteración.",
-    "unidad3/03_aplicacion_minimizacion_costos.html": "Costo de transmisión, trayectoria de Newton y componentes del costo.",
-    "unidad3/04_aplicacion_volatilidad_implicita.html": "Precio de Black-Scholes y convergencia de la volatilidad implícita.",
-    "unidad4/01_metodo_simplex.html": "Región factible, recorrido real de Simplex y utilidad en sus vértices.",
+    "unidad1/01_series_taylor.html": "Función y polinomios de Taylor de distintos órdenes, junto al error de cada aproximación.",
+    "unidad1/02_ecuaciones_no_lineales_tir.html": "VPN en función de la tasa de descuento y convergencia de la bisección, Newton–Raphson y la secante.",
+    "unidad1/03_condiciones_optimalidad.html": "Curvas de nivel de la función con sus puntos estacionarios clasificados.",
+    "unidad2/01_convexidad.html": "Función, cuerda entre dos puntos y diferencia entre ambas.",
+    "unidad2/02_descenso_gradiente_armijo.html": "Trayectoria del descenso de gradiente sobre las curvas de nivel de Rosenbrock y norma del gradiente por iteración.",
+    "unidad2/03_gradiente_conjugado.html": "Trayectorias y norma del gradiente del descenso de gradiente y de Fletcher–Reeves en la función de Rosenbrock.",
+    "unidad2/04_aplicacion_localizacion_instalaciones.html": "Mapa de las tiendas con curvas de nivel del costo, iteraciones y ubicación calculada, junto a la norma del gradiente por iteración.",
+    "unidad2/05_multiplicadores_lagrange.html": "Curvas de nivel de f y restricción h(x) = 0, tangentes en la solución, con los gradientes paralelos.",
+    "unidad2/06_condiciones_kkt.html": "Región factible, curvas de nivel de f y puntos evaluados con las condiciones KKT.",
+    "unidad2/07_metodo_penalidad.html": "Soluciones de los subproblemas de penalidad, que se acercan a la solución desde la zona infactible, y error según el parámetro.",
+    "unidad2/08_metodo_punto_interior.html": "Función con barrera y sus mínimos para varios valores del parámetro, y distancia a la solución.",
+    "unidad2/09_aplicacion_modelo_lenguaje.html": "Norma del gradiente durante el entrenamiento y matriz de probabilidades del modelo.",
+    "unidad3/01_newton_multivariado.html": "Trayectoria de Newton sobre las curvas de nivel de Rosenbrock y norma del gradiente comparada con el descenso de gradiente.",
+    "unidad3/02_bfgs.html": "Trayectorias de BFGS y Newton en la función de Rosenbrock y norma del gradiente de los tres métodos.",
+    "unidad3/03_aplicacion_minimizacion_costos.html": "Curvas de nivel del costo con las iteraciones de Newton y componentes del costo según el voltaje.",
+    "unidad3/04_aplicacion_volatilidad_implicita.html": "Precio de la opción según la volatilidad y convergencia de la bisección, la secante y Newton–Raphson.",
+    "unidad4/01_metodo_simplex.html": "Región factible, curvas de nivel de Z y vértices recorridos por Simplex hasta el óptimo.",
 }
 
 THEBE_SCRIPT = re.compile(
@@ -50,7 +50,7 @@ def deduplicar_thebe(texto: str) -> str:
 def descripcion_desde_titulo(texto: str) -> str:
     coincidencia = re.search(r"<title>(.*?)</title>", texto, re.DOTALL)
     titulo = re.sub(r"\s+", " ", html.unescape(coincidencia.group(1))).strip() if coincidencia else "Métodos de Optimización"
-    return f"Capítulo de INGT1030 sobre {titulo}, con formulación, código, resultados y ejercicios."
+    return f"{titulo}. Laboratorios del curso ICIE1118-001, Universidad Mayor."
 
 
 def agregar_descripcion(texto: str) -> str:
@@ -81,8 +81,8 @@ def localizar_interfaz(texto: str) -> str:
         'document.documentElement.dataset.theme = localStorage.getItem("theme") || "";':
             'document.documentElement.dataset.theme = localStorage.getItem("theme") '
             '|| (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");',
-        'aria-label="Search this book..."': 'aria-label="Buscar en este libro"',
-        'placeholder="Search this book..."': 'placeholder="Buscar en este libro"',
+        'aria-label="Search this book..."': 'aria-label="Buscar en el sitio"',
+        'placeholder="Search this book..."': 'placeholder="Buscar en el sitio"',
         'title="Toggle primary sidebar"': 'title="Abrir o cerrar la navegación principal"',
         'aria-label="Toggle primary sidebar"': 'aria-label="Abrir o cerrar la navegación principal"',
         'title="Toggle secondary sidebar"': 'title="Abrir o cerrar la navegación secundaria"',

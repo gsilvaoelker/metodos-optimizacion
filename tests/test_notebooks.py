@@ -19,12 +19,14 @@ def test_catalogo_contiene_los_17_notebooks_y_su_estructura_completa():
         text = source(notebook)
         for heading in (
             "## Objetivo",
-            "## 1. Explicación matemática",
-            "## 2. Parámetros modificables",
-            "## 3. Implementación",
-            "## 4. Resultados numéricos",
-            "## 5. Gráficos",
-            "## 6. Preguntas para experimentar",
+            "## Formulación",
+            "## Parámetros",
+            "## Implementación",
+            "## Resultados",
+            "## Figura",
+            "## Ejercicios",
+            "**Apuntes.**",
+            "**Láminas.**",
         ):
             assert heading in text, f"Falta {heading!r} en {path}"
 
