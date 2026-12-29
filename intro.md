@@ -1,6 +1,6 @@
 # Métodos de Optimización
 
-ICIE1118-001, Escuela de Ingeniería, Universidad Mayor\
+INGT1030, Escuela de Ingeniería, Universidad Mayor\
 Primer semestre 2027\
 Profesor: Gerardo Silva Oelker
 

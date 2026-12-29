@@ -1,6 +1,6 @@
 # Métodos de Optimización
 
-Laboratorios computacionales del curso ICIE1118-001, Escuela de Ingeniería, Universidad Mayor. Primer semestre 2027. Profesor: Gerardo Silva Oelker.
+Laboratorios computacionales del curso INGT1030, Escuela de Ingeniería, Universidad Mayor. Primer semestre 2027. Profesor: Gerardo Silva Oelker.
 
 Sitio del curso: <https://gsilvaoelker.github.io/metodos-optimizacion/>
 

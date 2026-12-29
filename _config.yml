@@ -49,7 +49,7 @@ html:
   use_edit_page_button: false
   home_page_in_navbar: false
   extra_footer: |
-    <p>Métodos de Optimización, ICIE1118-001. Universidad Mayor, primer semestre 2027.</p>
+    <p>Métodos de Optimización, INGT1030. Universidad Mayor, primer semestre 2027.</p>
     <p>Código con <a href="https://github.com/gsilvaoelker/metodos-optimizacion/blob/main/LICENSE-CODE">licencia MIT</a>. Textos y figuras con licencia <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</p>
 
 # Botón de Google Colab en la barra superior de cada laboratorio.

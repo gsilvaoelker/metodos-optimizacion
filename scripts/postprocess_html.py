@@ -50,7 +50,7 @@ def deduplicar_thebe(texto: str) -> str:
 def descripcion_desde_titulo(texto: str) -> str:
     coincidencia = re.search(r"<title>(.*?)</title>", texto, re.DOTALL)
     titulo = re.sub(r"\s+", " ", html.unescape(coincidencia.group(1))).strip() if coincidencia else "Métodos de Optimización"
-    return f"{titulo}. Laboratorios del curso ICIE1118-001, Universidad Mayor."
+    return f"{titulo}. Laboratorios del curso INGT1030, Universidad Mayor."
 
 
 def agregar_descripcion(texto: str) -> str:
