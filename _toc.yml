@@ -21,6 +21,8 @@ parts:
     chapters:
       - file: unidad2/01_convexidad
         title: 2.1.1 Convexidad
+      - file: unidad2/animacion_descenso_gradiente
+        title: Animación. Descenso de gradiente
       - file: unidad2/02_descenso_gradiente_armijo
         title: 2.2.1 Descenso de gradiente
       - file: unidad2/03_gradiente_conjugado

@@ -26,6 +26,7 @@ El módulo 1.1, Álgebra lineal, no tiene laboratorio propio.
 | Laboratorio | Contenido | Secciones | Ejemplos y ejercicios de los apuntes |
 |---|---|---|---|
 | [2.1.1 Convexidad de conjuntos y funciones](unidad2/01_convexidad) | Comprobación numérica de la definición y sus límites | 2.1.5, 2.1.6 | 2.1.8, 2.1.9 |
+| [Animación. Descenso de gradiente con paso fijo](unidad2/animacion_descenso_gradiente) | Efecto del paso y del punto inicial en la trayectoria | 2.2.1, 2.2.5 | |
 | [2.2.1 Descenso de gradiente con Armijo](unidad2/02_descenso_gradiente_armijo) | Trayectoria y convergencia en la función de Rosenbrock | 2.1.3, 2.2.1, 2.2.2, 2.2.7 | 2.2.4, 2.2.6, 2.2.7, 2.2.9 |
 | [2.2.2 Gradiente conjugado de Fletcher–Reeves](unidad2/03_gradiente_conjugado) | Comparación con el descenso de gradiente | 2.2.4, 2.2.5, 2.2.7 | 2.2.11, 2.2.13, 2.2.14 |
 | [2.2.3 Localización de instalaciones](unidad2/04_aplicacion_localizacion_instalaciones) | Ubicación de un centro de distribución para seis tiendas | 2.2.6, 2.2.7 | 2.2.15 |

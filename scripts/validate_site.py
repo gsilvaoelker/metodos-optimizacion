@@ -55,8 +55,8 @@ def paginas_publicas(raiz: Path) -> list[Path]:
 def validar(raiz: Path) -> list[str]:
     errores: list[str] = []
     archivos = paginas_publicas(raiz)
-    if len(archivos) != 23:
-        errores.append(f"Se esperaban exactamente 23 páginas HTML; hay {len(archivos)}")
+    if len(archivos) != 24:
+        errores.append(f"Se esperaban exactamente 24 páginas HTML; hay {len(archivos)}")
 
     for archivo in archivos:
         relativo = archivo.relative_to(raiz)
